@@ -2094,7 +2094,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     /**
      * This method is called by SDL using JNI.
      */
-    public static boolean showFileDialog(String[] filters, boolean allowMultiple, boolean forWrite, int requestCode) {
+    public static boolean showFileDialog(String[] filters, boolean allowMultiple, boolean forWrite, int requestCode, String name) {
         if (mSingleton == null) {
             return false;
         }
@@ -2128,6 +2128,9 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         Intent intent = new Intent(forWrite ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, allowMultiple);
+        if (forWrite && name != null) {
+            intent.putExtra(Intent.EXTRA_TITLE, name);  // (the name the file is offered under)
+        }
         switch (mimes.size()) {
             case 0:
                 intent.setType("*/*");

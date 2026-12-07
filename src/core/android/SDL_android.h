@@ -158,7 +158,7 @@ char *SDL_GetAndroidPackageName(void);  // this is a SDL_malloc'd string the cal
 // File Dialogs
 bool Android_JNI_OpenFileDialog(SDL_DialogFileCallback callback, void *userdata,
     const SDL_DialogFileFilter *filters, int nfilters, bool forwrite,
-    bool multiple);
+    bool multiple, const char *name);
 
 // Ends C function definitions when using C++
 #ifdef __cplusplus

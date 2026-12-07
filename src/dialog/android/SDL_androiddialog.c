@@ -51,7 +51,13 @@ void SDL_SYS_ShowFileDialogWithProperties(SDL_FileDialogType type, SDL_DialogFil
         return;
     };
 
-    if (!Android_JNI_OpenFileDialog(callback, userdata, filters, nfilters, is_save, allow_many)) {
+    // (a save dialog offers the file name of the default location, as the system's document picker
+    // takes a name and no folder)
+    const char *location = SDL_GetStringProperty(props, SDL_PROP_FILE_DIALOG_LOCATION_STRING, NULL);
+    const char *name = location ? SDL_strrchr(location, '/') : NULL;
+    name = name ? name + 1 : location;
+
+    if (!Android_JNI_OpenFileDialog(callback, userdata, filters, nfilters, is_save, allow_many, is_save ? name : NULL)) {
         // SDL_SetError is already called when it fails
         callback(userdata, NULL, -1);
     }
