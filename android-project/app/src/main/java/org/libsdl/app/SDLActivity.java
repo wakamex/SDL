@@ -2253,8 +2253,10 @@ class SDLClipboardHandler implements
         if (clip != null) {
             ClipData.Item item = clip.getItemAt(0);
             if (item != null) {
-                CharSequence text = item.getText();
-                if (text != null) {
+                // (as text whatever the item holds: an app such as Gmail copies formatted text as HTML,
+                // whose plain text getText may not give; a link or a URI's content comes as text too)
+                CharSequence text = item.coerceToText(SDL.getContext());
+                if (text != null && text.length() > 0) {
                     return text.toString();
                 }
             }
