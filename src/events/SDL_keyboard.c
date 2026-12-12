@@ -773,8 +773,14 @@ void SDL_SendKeyboardText(const char *text)
         return;
     }
 
-    // Don't post text events for unprintable characters
-    if (SDL_iscntrl((unsigned char)*text)) {
+    // Don't post text events for unprintable characters: text that is only control characters, such as
+    // a key's "\r". (Text that merely starts with one is kept: a pasted piece that opens with a line
+    // break would otherwise be dropped whole.)
+    const char *c = text;
+    while (*c && SDL_iscntrl((unsigned char)*c)) {
+        ++c;
+    }
+    if (!*c) {
         return;
     }
 
